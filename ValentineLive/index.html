@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { background: #fff0f3; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; margin: 0; overflow: hidden; }
+        .card { background: white; padding: 30px; border-radius: 25px; width: 90%; max-width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2); }
+        .gif-box img { width: 140px; border-radius: 15px; margin-bottom: 10px; }
+        h1 { color: #ff4d6d; font-size: 26px; }
+        #status-text { color: #555; font-size: 15px; min-height: 40px; margin-bottom: 20px; }
+        .btn-wrapper { display: flex; flex-direction: column; align-items: center; gap: 15px; min-height: 120px; }
+        #yesBtn { background: #ff4d6d; color: white; border: none; padding: 12px 35px; font-size: 18px; border-radius: 50px; cursor: pointer; font-weight: bold; }
+        #noBtn { background: #eee; color: #888; border: none; padding: 10px 25px; border-radius: 50px; cursor: pointer; }
+        .wa-btn { background: #25D366; color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="card" id="mainCard">
+        <div class="gif-box">
+            <img id="mainGif" src="https://media.tenor.com/97y04o4fH3AAAAAj/milk-and-mocha-bear-couple.gif">
+        </div>
+        <h1 id="displayName">Hi...</h1>
+        <p id="status-text">Will you be my Valentine? 💖</p>
+        <div class="btn-wrapper">
+            <button id="yesBtn">YES! ❤️</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        let name = urlParams.get('name') || "Sweetheart";
+        let ref = urlParams.get('ref') || "Direct";
+        document.getElementById('displayName').innerText = name + "...";
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const statusText = document.getElementById('status-text');
+        const mainGif = document.getElementById('mainGif');
+
+        let count = 0, fSize = 18;
+        const lines = ["Are you sure?", "Ek baar aur socho!", "Plzz maan jao ना!", "Dil mat todo mera!", "Ok, ab toh YES hi dabao!"];
+
+        noBtn.addEventListener('click', () => {
+            statusText.innerText = lines[count % lines.length];
+            count++;
+            if (fSize < 55) {
+                fSize += 8;
+                yesBtn.style.fontSize = fSize + "px";
+                yesBtn.style.padding = (fSize/2) + "px " + (fSize*2) + "px";
+            }
+            if(count === 3) mainGif.src = "https://media.tenor.com/p_rYm0R7UIAAAAAj/sad-pouty.gif";
+        });
+
+        yesBtn.addEventListener('click', () => {
+            confetti({ particleCount: 150, spread: 70 });
+            // Apna WhatsApp number yahan daalein
+            const myNumber = "91XXXXXXXXXX"; 
+            const msg = encodeURIComponent(`Yes! I'm your Valentine ❤️ [Ref: ${ref}]`);
+            document.getElementById('mainCard').innerHTML = `
+                <img src="https://media.tenor.com/gU_66XS9f_EAAAAj/bear-kiss-bear-love.gif" width="160">
+                <h1 style="color:#ff4d6d;">I KNEW IT! ❤️</h1>
+                <p>Ab hum date pe kab chal rahe hain? ✨</p>
+                <a href="https://wa.me/${myNumber}?text=${msg}" class="wa-btn">Confirm on WhatsApp</a>
+            `;
+        });
+    </script>
+</body>
+</html>
